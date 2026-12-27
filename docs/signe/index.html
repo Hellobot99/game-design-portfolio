@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시그네 · 이터널 리턴 신규 실험체 기획 · 김태준</title>
+<meta name="description" content="이터널 리턴 신규 실험체 시그네의 스킬 기획, 수치 근거, 리소스 요청, 웹 프로토타입">
+<style>
+  :root { --bg:#0d1117; --bg-card:#161b22; --border:#30363d; --text:#e6edf3; --text-dim:#8b949e; --accent:#2fd38a; --moon:#e0405f; --violet:#7a5cff;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',Helvetica,Arial,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.65; word-break:keep-all; }
+  .wrap { max-width:920px; margin:0 auto; padding:40px 20px 80px; }
+  a { color:var(--accent); }
+  .back { font-size:13px; font-family:var(--mono); color:var(--text-dim); text-decoration:none; }
+  .back:hover { color:var(--accent); }
+  h1 { margin:14px 0 4px; font-size:28px; }
+  .meta { color:var(--text-dim); font-size:13px; font-family:var(--mono); }
+  .lead { font-size:15px; margin:16px 0 18px; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 26px; }
+  .actions a { font-size:13px; font-family:var(--mono); text-decoration:none; padding:7px 14px; border:1px solid var(--accent); border-radius:6px; }
+  .actions a.primary { background:var(--accent); color:var(--bg); font-weight:700; }
+  video, .hero { width:100%; display:block; border-radius:10px; border:1px solid var(--border); background:#000; }
+  h2 { font-size:13px; letter-spacing:1px; color:var(--text-dim); margin:44px 0 12px; border-bottom:1px solid var(--border); padding-bottom:8px; }
+  .card { background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border); }
+  th { color:var(--text-dim); font-weight:600; white-space:nowrap; }
+  tr:last-child td, tr:last-child th { border-bottom:none; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .grid2 img { width:100%; border-radius:8px; border:1px solid var(--border); display:block; }
+  .skill { display:grid; grid-template-columns:240px 1fr; gap:16px; align-items:start; }
+  .skill img { width:100%; border-radius:8px; border:1px solid var(--border); }
+  .skill h3 { margin:0 0 4px; font-size:16px; }
+  .skill .key { display:inline-block; min-width:26px; text-align:center; background:var(--violet); color:#fff; border-radius:5px; padding:0 6px; margin-right:6px; font-family:var(--mono); }
+  .skill p { margin:0 0 6px; font-size:13.5px; color:#c9d1d9; }
+  .num { font-family:var(--mono); color:var(--accent); }
+  ul { margin:0; padding-left:18px; font-size:13.5px; color:#c9d1d9; }
+  li { margin-bottom:5px; }
+  .sun { color:var(--accent); font-weight:700; } .moon { color:var(--moon); font-weight:700; }
+  .note { font-size:12px; color:var(--text-dim); margin-top:8px; }
+  footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:12px; color:var(--text-dim); }
+  @media (max-width:700px) { .skill, .grid2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 포트폴리오로</a>
+  <h1>시그네 · 이터널 리턴 신규 실험체 기획</h1>
+  <div class="meta">캐릭터 스킬 기획 · 2026.12 · 개인 · 웹 프로토타입 (3D 쿼터뷰, Claude Code)</div>
+  <p class="lead">
+    아군과 적을 가리지 않고 <span class="sun">☀ 해</span> · <span class="moon">☾ 달</span> 두 가지 빛을 붙이고, 하늘을 열면 다른 빛끼리 끌려가 맞붙고 같은 빛끼리 밀려나는 실험체.
+    "하늘의 실이 닿는 곳에서, 모든 것은 제자리로 돌아간다."
+  </p>
+  <div class="actions">
+    <a class="primary" href="play.html">프로토타입 직접 해 보기</a>
+    <a href="#skills">스킬</a>
+    <a href="#numbers">수치 근거</a>
+    <a href="#changes">처음 안 → 바꾼 안</a>
+  </div>
+
+  <video src="signe_combo.mp4" controls muted playsinline preload="metadata" poster="img/keyart.jpg"></video>
+  <div class="note">시연 영상: 스킬 하나씩(Q 같은 빛 두 번 / 다른 빛 두 번, W, E, R) → 풀 콤보. 프로토타입 수치는 아래 확정 수치(최대 레벨, 스킬 증폭 0)</div>
+
+  <h2>기획 의도</h2>
+  <div class="card">
+    <table>
+      <tr><th>문제 정의</th><td>탱커, 브루저, 원딜, 스킬딜러는 이미 다 있다. 새 실험체가 줄 수 있는 건 새 역할이 아니라 <b>스킬끼리, 아군·적끼리 엮이는 새 방식</b>과 그걸 다 맞혔을 때의 한방 쾌감</td></tr>
+      <tr><th>역할 정의</th><td>아군과 적의 위치를 <b>강제로 바꿔</b> 싸움판을 짜는 캐릭터. 진입시키고, 떼어 내고, 구출하고, 부딪쳐 터뜨린다</td></tr>
+      <tr><th>감정 설계</th><td>① 자석을 다 붙여 두고 발동 한 번으로 판이 뒤집히는 순간 ② 죽을 뻔한 아군을 당겨서 살리는 순간</td></tr>
+      <tr><th>플레이 흐름</th><td>극이 붙은 대상이 둘 이상이어야 반응 → 1:1이 많은 <b>초반 약함</b>, 교전이 섞이는 <b>중반 가장 강함</b>, 좁아진 후반은 벽 충돌을 노리기 쉽지만 상대도 피해 섬</td></tr>
+      <tr><th>출발점</th><td>독창적이라고 느낀 에이든(싸우는 거리가 바뀜), 크레이버(탄 소비와 스킬 연계), 코렐라인(거울 반사). 셋 다 스킬이 전투 안에서 서로 엮이는 방식이 새롭다</td></tr>
+    </table>
+  </div>
+
+  <h2>콘셉트</h2>
+  <div class="grid2">
+    <img src="img/keyart.jpg" alt="시그네 키 아트" loading="lazy">
+    <img src="img/sheet.jpg" alt="시그네 캐릭터 시트" loading="lazy">
+  </div>
+  <div class="card" style="margin-top:12px">
+    <ul>
+      <li><b>무기:</b> 아르카나 (안에 오로라가 갇힌 빛의 등불)</li>
+      <li><b>배경:</b> 1년의 절반이 밤인 가상의 극지 마을. 오로라를 읽어 온 무녀 집안의 마지막 후계자. 오로라가 뜨지 않게 된 뒤 몸에서만 빛이 새어 나와, 그 이유를 찾으러 섬에 옴</li>
+      <li><b>성격과 규칙의 연결:</b> 신념 "모든 것에는 제자리가 있다" → 아군·적 구분 없이 강제로 옮기는 규칙의 설정 근거</li>
+      <li><b>읽히는 외형:</b> 등 뒤 오로라 리본이 실루엣 포인트. 두 극은 색(초록 / 붉은)과 문양(해 / 달) 두 겹으로 구분해 색각 이상에도 읽히게 함</li>
+    </ul>
+    <div class="note">컨셉 아트는 기획 프롬프트로 AI 이미지 생성</div>
+  </div>
+
+  <h2 id="skills">스킬 (D는 아르카나 무기 스킬 고정 → 고유 이동기 없음)</h2>
+  <div class="card skill">
+    <img src="img/passive.jpg" alt="패시브 하늘실" loading="lazy">
+    <div>
+      <h3><span class="key">P</span>하늘실</h3>
+      <p>시그네 주변의 다른 빛 둘 사이에 오로라 띠가 이어짐. 지나가는 적은 0.5초마다 피해 + 35% 감속, 띠로 이은 야생동물은 추가 피해</p>
+      <p>의도: 설치·연계형이라 느린 <b>야생동물 사냥</b> 보완. 끝점 피해는 야생동물에게만 → 대인전 밸런스는 그대로</p>
+    </div>
+  </div>
+  <div class="card skill">
+    <img src="img/q.jpg" alt="Q 빛부적" loading="lazy">
+    <div>
+      <h3><span class="key">Q</span>빛부적</h3>
+      <p>지금 쥔 빛의 부적을 던져 처음 맞은 대상에게 붙임 (아군·적 구분 없음). 아무도 안 맞으면 바닥에 남아 밟은 대상에게 붙음</p>
+      <p>이미 붙은 대상에게 또 맞히면 폭발 <span class="num">240 (+스증 85%)</span>: 같은 빛이면 주변 적을 밀어내고, 다른 빛이면 끌어당김</p>
+    </div>
+  </div>
+  <div class="card skill">
+    <div style="display:grid;place-items:center;height:100%;min-height:120px;border:1px dashed var(--border);border-radius:8px;font-size:34px"><span><span class="sun">☀</span> ⇄ <span class="moon">☾</span></span></div>
+    <div>
+      <h3><span class="key">W</span>빛 바꾸기</h3>
+      <p>다음에 던질 빛을 바꿈. 등불과 리본 색이 따라 바뀌어 <b>상대도 다음 극을 읽을 수 있음</b></p>
+      <p>레벨업 효과: 부적 유지 시간 <span class="num">5 → 7초</span> (W를 찍을 이유)</p>
+    </div>
+  </div>
+  <div class="card skill">
+    <img src="img/e.jpg" alt="E 빛기둥 제단" loading="lazy">
+    <div>
+      <h3><span class="key">E</span>빛기둥 제단</h3>
+      <p>제단을 세우면 2초 동안 빛기둥이 차오르고, 다시 누르면 폭발 <span class="num">130 → 280</span> (충전 비례)</p>
+      <p>부적이 붙은 적과 <b>하늘 표식</b>(R에 맞은 적, 3초)이 있는 적은 <span class="num">1.3배</span> → R로 모은 뒤 E가 대표 콤보</p>
+    </div>
+  </div>
+  <div class="card skill">
+    <img src="img/r.jpg" alt="R 하늘 열기" loading="lazy">
+    <div>
+      <h3><span class="key">R</span>하늘 열기</h3>
+      <p>시전 0.2초 뒤 범위 7.5m 안의 부적이 반응. 다른 빛끼리는 두 대상의 정확한 가운데로 끌려가 맞붙고, 같은 빛끼리는 밀려남</p>
+      <p>맞붙거나 벽·유닛에 막히면 기절 <span class="num">적 0.8 / 1.0 / 1.2초</span>, 시그네·아군 0.3 / 0.4 / 0.5초. 피해 없음, 쿨타임 50 / 40 / 30초</p>
+    </div>
+  </div>
+  <div class="card">
+    <b>구현할 사람이 묻지 않게 정한 것 (일부)</b>
+    <ul style="margin-top:6px">
+      <li>부적은 바닥과 대상을 합쳐 최대 3개, 넘으면 가장 오래된 것부터 사라짐 (3인 교전까지만 묶고 팀 전체는 못 묶음)</li>
+      <li>R 시전 0.2초 중 기절하면 취소되고 쿨타임이 돌지 않음. 범위 안 부적이 2개 미만이면 발동 안 하고 쿨타임도 안 씀</li>
+      <li>무적·저지 불가 대상은 고정점이 되고 반대 극 상대만 그쪽으로 끌려옴. 은신한 적에게 붙은 부적은 보임</li>
+      <li>당기는 발동은 0.4초 고정. 못 닿으면 그 자리에서 멈춤. 맞붙음 기절에도 CC 저항 적용</li>
+      <li>스킬마다 대상 조건 · 판정 순서 · 예외 · 카운터플레이 표와 R 플로우차트, 데이터 테이블(SkillLevel)을 기획서에 정리</li>
+    </ul>
+  </div>
+
+  <h2 id="numbers">수치 근거</h2>
+  <div class="card">
+    <p style="margin-top:0;font-size:14px">실험체 92명의 기본 능력치와 스킬 수치를 모아 스킬 증폭형 53명의 분포를 냈습니다. 목표에서 거꾸로 계산했습니다.</p>
+    <table>
+      <tr><th>목표</th><td>풀 콤보 한 번에 상대 체력의 절반 = 53명의 Q+W+E+R 피해 합 중앙값 (최대 레벨, 스킬 증폭 0 → <span class="num">665</span>, 100 → <span class="num">870</span>)</td></tr>
+      <tr><th>시그네 콤보</th><td>Q 두 번 폭발 + E 완충 × 1.3 + 하늘실 2틱 (W·R은 피해 없음)</td></tr>
+      <tr><th>검산</th><td>스킬 증폭 0: 240 + 280 × 1.3 + 60 = <span class="num">664</span> · 100: 325 + 360 × 1.3 + 76 = <span class="num">869</span></td></tr>
+      <tr><th>왜 Q·E가 높은가</th><td>W·R에 피해가 없어 딜을 두 스킬에 몰았음. 대신 같은 대상에 두 번 맞히기, 2초 충전, 1.3배 조건 셋 다 상대가 보고 피할 수 있음</td></tr>
+      <tr><th>기본 능력치</th><td>체력 930 (하위 36%), 방어력 51 (25% 지점). 고유 이동기 없는 원거리 CC 캐릭터라 중앙값보다 조금 낮게</td></tr>
+    </table>
+  </div>
+
+  <h2>약점과 상대하는 법</h2>
+  <div class="card">
+    <ul>
+      <li><b>먼저 붙는다.</b> 고유 이동기가 없어서 부적이 붙기 전에 돌진하면 빠질 수단이 거의 없다. 직선으로 날아오는 Q만 피하면 된다</li>
+      <li><b>붙었으면 흩어진다.</b> 같은 편과 떨어지고 R 범위(7.5m) 밖으로 빠진다. 하늘실 띠는 보이니 돌아가고, 붉은 원이 차오르는 제단에서 벗어난다</li>
+      <li><b>R을 끊는다.</b> 시전 0.2초에 기절시키면 취소된다. 무적·저지 불가 기술을 쓰면 끌려가지 않는다</li>
+    </ul>
+  </div>
+  <div class="card">
+    <b>밸런스 위험과 먼저 만질 수치</b>
+    <table style="margin-top:6px">
+      <tr><th>아군을 적진으로 끄는 트롤</th><td>강제 연계는 핵심이라 규칙 유지 → 1순위 아군 충돌 기절 0.3~0.5초 → 0초, 2순위 아군만 끌려가는 속도 절반</td></tr>
+      <tr><th>바닥 부적을 직접 밟아 1:1 혼자 진입</th><td>프로토타입으로 해 보고 유지. 준비가 Q 두 번 + R이고 시그네도 같이 기절 → 1순위 시그네 충돌 기절, 2순위 R 쿨타임</td></tr>
+    </table>
+  </div>
+
+  <h2 id="changes">처음 안 → 바꾼 안</h2>
+  <div class="card">
+    <table>
+      <tr><th>땅 자석 → 바닥에 남는 부적</th><td>처음엔 땅 자체가 극을 갖게 했으나 <b>메이킹이 너무 쉽고 리스크가 낮은 것에 비해 리턴이 너무 컸음</b>. 적 한 명 + 땅으로 혼자 조건이 완성되고 벽 근처에선 혼자 확정 기절까지 나와 초반 1:1 약점이 사라짐 → 빗나간 부적이 바닥에 남아 <b>적이 밟아야</b> 붙게 바꿈. 길목을 예측하는 플레이가 생김</td></tr>
+      <tr><th>R 뒤 E 배율 → 하늘 표식</th><td>시연 영상을 찍다가 R이 끝나면 부적이 사라져 R → E 콤보에 1.3배가 안 붙는 걸 발견. 수치 검산과 어긋나서 R에 맞은 적에게 3초 표식을 주고 E 배율을 적용</td></tr>
+    </table>
+  </div>
+
+  <h2>리소스 요청</h2>
+  <div class="card">
+    <ul>
+      <li>애니메이션 · 이펙트 · 사운드 · 대사를 <b>필수 / 있으면 좋음</b>으로 나눈 요청 표. 끌려가는 모션과 기절은 공용 모션을 써서 새 리소스를 줄임</li>
+      <li>보는 사람별 표시: 바닥 부적은 적에게 흐리게, 하늘실과 제단 범위는 적 화면에서 붉은 테두리, R 범위 원은 본인만</li>
+      <li>가장 위험한 R이 가장 크게 보이게 (7.5m 룬 원 + 시전음 경고). 대표 대사: "제자리로."</li>
+    </ul>
+  </div>
+
+  <footer>
+    이터널 리턴은 님블뉴런의 게임입니다. 이 페이지는 지원용 개인 기획이며 공식 콘텐츠가 아닙니다. · 김태준 · github.com/Hellobot99
+  </footer>
+</div>
+</body>
+</html>
