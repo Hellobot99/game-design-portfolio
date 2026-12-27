@@ -41,6 +41,21 @@
   .note { font-size:12px; color:var(--text-dim); margin-top:8px; }
   footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:12px; color:var(--text-dim); }
   @media (max-width:700px) { .skill, .grid2 { grid-template-columns:1fr; } }
+  .sub { font-size:14px; color:#c9d1d9; margin:0 0 14px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px; }
+  .stats div { background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:16px; text-align:center; }
+  .stats b { display:block; font-size:30px; color:var(--accent); font-family:var(--mono); line-height:1.2; }
+  .stats span { font-size:12.5px; color:var(--text-dim); }
+  .card.plain p, .tri p, .change p { margin:8px 0 0; font-size:14px; color:#c9d1d9; }
+  .formula { font-size:15px; font-weight:600; }
+  .formula em { font-style:normal; color:var(--accent); } .formula strong { color:var(--accent); font-size:18px; }
+  .tri { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .tri .card { margin:0; } .tri b { font-size:15px; }
+  .ba { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:15px; font-weight:700; }
+  .ba .before { color:var(--text-dim); text-decoration:line-through; } .ba .arrow { color:var(--text-dim); } .ba .after { color:var(--accent); }
+  ul.clean { list-style:none; padding:0; margin:0; } ul.clean li { padding:6px 0; border-bottom:1px solid var(--border); font-size:14px; }
+  ul.clean li:last-child { border-bottom:none; } ul.clean b { display:inline-block; min-width:96px; color:var(--text); }
+  @media (max-width:700px) { .stats, .tri { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -141,47 +156,40 @@
   </div>
 
   <h2 id="numbers">수치 근거</h2>
-  <div class="card">
-    <p style="margin-top:0;font-size:14px">실험체 92명의 기본 능력치와 스킬 수치를 모아 스킬 증폭형 53명의 분포를 냈습니다. 목표에서 거꾸로 계산했습니다.</p>
-    <table>
-      <tr><th>목표</th><td>풀 콤보 한 번에 상대 체력의 절반 = 53명의 Q+W+E+R 피해 합 중앙값 (최대 레벨, 스킬 증폭 0 → <span class="num">665</span>, 100 → <span class="num">870</span>)</td></tr>
-      <tr><th>시그네 콤보</th><td>Q 두 번 폭발 + E 완충 × 1.3 + 하늘실 2틱 (W·R은 피해 없음)</td></tr>
-      <tr><th>검산</th><td>스킬 증폭 0: 240 + 280 × 1.3 + 60 = <span class="num">664</span> · 100: 325 + 360 × 1.3 + 76 = <span class="num">869</span></td></tr>
-      <tr><th>왜 Q·E가 높은가</th><td>W·R에 피해가 없어 딜을 두 스킬에 몰았음. 대신 같은 대상에 두 번 맞히기, 2초 충전, 1.3배 조건 셋 다 상대가 보고 피할 수 있음</td></tr>
-      <tr><th>기본 능력치</th><td>체력 930 (하위 36%), 방어력 51 (25% 지점). 고유 이동기 없는 원거리 CC 캐릭터라 중앙값보다 조금 낮게</td></tr>
-    </table>
+  <p class="sub">실험체 92명의 스킬 수치를 모아, 콤보 한 번의 평균 크기를 목표로 거꾸로 계산했습니다.</p>
+  <div class="stats">
+    <div><b>92명</b><span>분석한 실험체</span></div>
+    <div><b>665</b><span>목표: 53명 콤보 피해 중앙값</span></div>
+    <div><b>664</b><span>시그네 풀 콤보 검산</span></div>
+  </div>
+  <div class="card plain">
+    <div class="formula">Q 두 번 폭발 <em>240</em> + E 완충 <em>280 × 1.3</em> + 하늘실 <em>60</em> = <strong>664</strong></div>
+    <p>W와 R에 피해가 없어서 딜을 Q와 E에 몰았습니다. 대신 셋 다 상대가 보고 피할 수 있는 조건이 붙습니다: 같은 대상에 두 번 맞히기, 2초 충전, 부적·표식이 있는 적만 1.3배.</p>
   </div>
 
-  <h2>약점과 상대하는 법</h2>
-  <div class="card">
-    <ul>
-      <li><b>먼저 붙는다.</b> 고유 이동기가 없어서 부적이 붙기 전에 돌진하면 빠질 수단이 거의 없다. 직선으로 날아오는 Q만 피하면 된다</li>
-      <li><b>붙었으면 흩어진다.</b> 같은 편과 떨어지고 R 범위(7.5m) 밖으로 빠진다. 하늘실 띠는 보이니 돌아가고, 붉은 원이 차오르는 제단에서 벗어난다</li>
-      <li><b>R을 끊는다.</b> 시전 0.2초에 기절시키면 취소된다. 무적·저지 불가 기술을 쓰면 끌려가지 않는다</li>
-    </ul>
-  </div>
-  <div class="card">
-    <b>밸런스 위험과 먼저 만질 수치</b>
-    <table style="margin-top:6px">
-      <tr><th>아군을 적진으로 끄는 트롤</th><td>강제 연계는 핵심이라 규칙 유지 → 1순위 아군 충돌 기절 0.3~0.5초 → 0초, 2순위 아군만 끌려가는 속도 절반</td></tr>
-      <tr><th>바닥 부적을 직접 밟아 1:1 혼자 진입</th><td>프로토타입으로 해 보고 유지. 준비가 Q 두 번 + R이고 시그네도 같이 기절 → 1순위 시그네 충돌 기절, 2순위 R 쿨타임</td></tr>
-    </table>
+  <h2>상대하는 법</h2>
+  <div class="tri">
+    <div class="card"><b>1. 먼저 붙는다</b><p>고유 이동기가 없어서, 부적이 붙기 전에 돌진하면 빠지기 어렵다.</p></div>
+    <div class="card"><b>2. 붙으면 흩어진다</b><p>같은 편과 떨어지고, R 범위(7.5m) 밖으로 빠진다.</p></div>
+    <div class="card"><b>3. R을 끊는다</b><p>시전 0.2초에 기절시키면 취소된다.</p></div>
   </div>
 
   <h2 id="changes">처음 안 → 바꾼 안</h2>
-  <div class="card">
-    <table>
-      <tr><th>땅 자석 → 바닥에 남는 부적</th><td>처음엔 땅 자체가 극을 갖게 했으나 <b>메이킹이 너무 쉽고 리스크가 낮은 것에 비해 리턴이 너무 컸음</b>. 적 한 명 + 땅으로 혼자 조건이 완성되고 벽 근처에선 혼자 확정 기절까지 나와 초반 1:1 약점이 사라짐 → 빗나간 부적이 바닥에 남아 <b>적이 밟아야</b> 붙게 바꿈. 길목을 예측하는 플레이가 생김</td></tr>
-      <tr><th>R 뒤 E 배율 → 하늘 표식</th><td>시연 영상을 찍다가 R이 끝나면 부적이 사라져 R → E 콤보에 1.3배가 안 붙는 걸 발견. 수치 검산과 어긋나서 R에 맞은 적에게 3초 표식을 주고 E 배율을 적용</td></tr>
-    </table>
+  <div class="card change">
+    <div class="ba"><span class="before">땅 자석</span><span class="arrow">→</span><span class="after">바닥에 남는 부적</span></div>
+    <p>땅만으로 혼자 조건이 완성돼서, 메이킹에 비해 리턴이 너무 컸습니다. 적이 밟아야 붙게 바꿨습니다.</p>
+  </div>
+  <div class="card change">
+    <div class="ba"><span class="before">R 뒤 E 배율 없음</span><span class="arrow">→</span><span class="after">하늘 표식 3초</span></div>
+    <p>시연 영상을 찍다가 R → E 콤보에 1.3배가 안 붙는 걸 찾았습니다. R에 맞은 적에게 표식을 줬습니다.</p>
   </div>
 
-  <h2>리소스 요청</h2>
-  <div class="card">
-    <ul>
-      <li>애니메이션 · 이펙트 · 사운드 · 대사를 <b>필수 / 있으면 좋음</b>으로 나눈 요청 표. 끌려가는 모션과 기절은 공용 모션을 써서 새 리소스를 줄임</li>
-      <li>보는 사람별 표시: 바닥 부적은 적에게 흐리게, 하늘실과 제단 범위는 적 화면에서 붉은 테두리, R 범위 원은 본인만</li>
-      <li>가장 위험한 R이 가장 크게 보이게 (7.5m 룬 원 + 시전음 경고). 대표 대사: "제자리로."</li>
+  <h2>그 밖에 정한 것</h2>
+  <div class="card plain">
+    <ul class="clean">
+      <li><b>밸런스 위험</b> 아군을 적진으로 끄는 트롤 → 먼저 아군 기절 시간을 줄임</li>
+      <li><b>리소스 요청</b> 애니메이션 · 이펙트 · 사운드 · 대사를 필수 / 있으면 좋음으로 나눔</li>
+      <li><b>보이는 것</b> 가장 위험한 R이 가장 크게 보이게. 대표 대사 "제자리로."</li>
     </ul>
   </div>
 
